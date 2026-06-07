@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardaras — Content & Social Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f5f2ec;
+    --warm: #f0ebe1;
+    --accent: #c8440f;
+    --muted: #7a7168;
+    --border: #ddd8ce;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 2.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-left h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-left h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  .hero-left p {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 38ch;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--ink); color: var(--paper);
+    padding: 0.85rem 1.8rem;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .hero-right {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .stat-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.07em; color: var(--muted);
+  }
+
+  .hero-tagline {
+    background: var(--ink); color: var(--paper);
+    padding: 1.25rem 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem; font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* SECTION */
+  section { padding: 6rem 2.5rem; max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 500; margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 3rem;
+    height: 1px; background: var(--accent);
+  }
+
+  .section-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    max-width: 26ch;
+  }
+
+  /* WORK GRID */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .work-card {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .work-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+
+  .work-card-thumb {
+    width: 100%; aspect-ratio: 9/16; max-height: 280px;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .work-card-thumb .play-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .work-card:hover .play-icon { background: rgba(200,68,15,0.7); }
+  .play-icon svg { margin-left: 3px; }
+
+  .work-thumb-label {
+    position: absolute; bottom: 1rem; left: 1rem;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.6);
+  }
+
+  .work-card-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+  .work-views {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+  .work-title {
+    font-weight: 500; font-size: 1rem; margin-bottom: 0.5rem;
+  }
+  .work-desc {
+    font-size: 0.85rem; color: var(--muted); line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .work-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .skill-cell {
+    background: var(--paper);
+    padding: 1.75rem;
+  }
+  .skill-icon {
+    font-size: 1.5rem; margin-bottom: 0.75rem;
+  }
+  .skill-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+  .skill-detail {
+    font-size: 0.82rem; color: var(--muted); line-height: 1.65;
+  }
+
+  /* EDITING PORTFOLIO */
+  .editing-block {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: center;
+  }
+  .editing-text h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem;
+  }
+  .editing-text p { color: var(--muted); line-height: 1.75; margin-bottom: 1.5rem; }
+  .drive-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--ink); padding: 0.75rem 1.4rem;
+    font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none; color: var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .drive-link:hover { background: var(--ink); color: var(--paper); }
+
+  .editing-reel-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .editing-reel-item {
+    background: var(--warm); border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    display: flex; justify-content: space-between; align-items: center;
+    text-decoration: none; color: var(--ink);
+    transition: border-color 0.2s;
+  }
+  .editing-reel-item:hover { border-color: var(--accent); }
+  .reel-item-left { font-size: 0.9rem; font-weight: 500; }
+  .reel-item-meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+  .reel-arrow { font-size: 1rem; color: var(--accent); }
+
+  /* CONTACT */
+  .contact-block {
+    background: var(--ink); color: var(--paper);
+    padding: 4rem; text-align: center;
+    max-width: 1200px; margin: 0 auto 6rem;
+  }
+  .contact-block h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800; margin-bottom: 1rem;
+  }
+  .contact-block p { color: rgba(245,242,236,0.6); margin-bottom: 2rem; }
+  .contact-email {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--paper); text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 0.1rem;
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0 2.5rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.25rem 3rem; gap: 3rem; }
+    section { padding: 4rem 1.25rem; }
+    .editing-block { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-block { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Hardaras</span>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <h1>Original storytelling<br>in content is going<br><em>extinct.</em></h1>
+    <p>Original content with real storytelling is rare. Consider me one of its last defenders. I script, produce, and create for brands that deserve more than a template. Based in Chandigarh.</p>
+    <a href="#work" class="hero-cta">See the work ↓</a>
+  </div>
+  <div class="hero-right">
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">1M+</div>
+        <div class="stat-label">Views across originally written & produced content</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2 yrs</div>
+        <div class="stat-label">Active experience in content creation</div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Brands & creators contributed to</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">E2E</div>
+        <div class="stat-label">Script → shoot → edit</div>
+      </div>
+    </div>
+    <div class="hero-tagline">
+      "Good content doesn't start with a trend. It starts with a story. Everything I make — scripted, shot, or edited — is built on that principle."
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label">Selected work</div>
+  <h2 class="section-heading">Three reels. Every single one scripted from scratch.</h2>
+
+  <div class="work-grid">
+
+    <!-- Reel 1 -->
+    <a href="https://www.instagram.com/reel/DHLlihLv5NP/" target="_blank" class="work-card">
+      <div class="work-card-thumb" style="background: #1a1208;">
+        <div class="play-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M5 3.5L14.5 9L5 14.5V3.5Z" fill="white"/>
+          </svg>
+        </div>
+        <span class="work-thumb-label">Instagram Reel</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-views">940K</div>
+        <div class="work-title">Holi Brand Reel — Healthcon</div>
+        <div class="work-desc">A skincare brand reel that spread almost entirely through search and non-follower discovery. Scripted end-to-end. Hook written to capture intent, not just attention.</div>
+        <div class="work-tags">
+          <span class="tag">Scripting</span>
+          <span class="tag">Brand content</span>
+          <span class="tag">Skincare</span>
+          <span class="tag">Viral reach</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Reel 2 -->
+    <a href="https://www.instagram.com/reel/DSCGL0dAXBr/" target="_blank" class="work-card">
+      <div class="work-card-thumb" style="background: #0e0e14;">
+        <div class="play-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M5 3.5L14.5 9L5 14.5V3.5Z" fill="white"/>
+          </svg>
+        </div>
+        <span class="work-thumb-label">Scripted Skit</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-views">9K</div>
+        <div class="work-title">Anything for a Client</div>
+        <div class="work-desc">A scripted observational skit on the creator-client dynamic. Written, directed, acted and edited by me — a complete production from a single idea.</div>
+        <div class="work-tags">
+          <span class="tag">Scriptwriting</span>
+          <span class="tag">Direction</span>
+          <span class="tag">Editing</span>
+          <span class="tag">Original concept</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Reel 3 -->
+    <a href="https://www.instagram.com/reel/DYACq1BSQnx/" target="_blank" class="work-card">
+      <div class="work-card-thumb" style="background: #0a1018;">
+        <div class="play-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M5 3.5L14.5 9L5 14.5V3.5Z" fill="white"/>
+          </svg>
+        </div>
+        <span class="work-thumb-label">Cinematic Reel</span>
+      </div>
+      <div class="work-card-body">
+        <div class="work-views">1K</div>
+        <div class="work-title">Mountain Cinematic Reel</div>
+        <div class="work-desc">Shot solo on a Pixel 7a at a mountain location near Chandigarh. Scripted, shot and edited independently. Demonstrates location production and visual storytelling.</div>
+        <div class="work-tags">
+          <span class="tag">Solo shoot</span>
+          <span class="tag">Cinematography</span>
+          <span class="tag">Scripting</span>
+          <span class="tag">Color grade</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I bring</div>
+  <h2 class="section-heading">Storytelling first. Platform second. Always.</h2>
+
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-title">Scripting & hooks</div>
+      <div class="skill-detail">I write scripts built around how people actually watch content — hook in second one, payoff earned, not assumed. Every word has a job.</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">📱</div>
+      <div class="skill-title">Platform-native thinking</div>
+      <div class="skill-detail">I understand why reels perform — saves, non-follower reach, search discovery. I track these and adjust content accordingly.</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">🎬</div>
+      <div class="skill-title">End-to-end production</div>
+      <div class="skill-detail">From concept to published — I handle ideation, scripting, shoot planning, shooting, editing, and posting without needing a team.</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">🗓️</div>
+      <div class="skill-title">Content management</div>
+      <div class="skill-detail">Content calendars, posting cadence, caption writing, community tone — I can own a brand's social voice and keep it consistent.</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-title">Cultural insight</div>
+      <div class="skill-detail">Strong understanding of Punjabi, Hindi, and Indian digital culture. I spot trends early and know which ones are worth the brand's time.</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-icon">✂️</div>
+      <div class="skill-title">Video editing</div>
+      <div class="skill-detail">Short-form editing with a feel for pacing, music, transitions, and colour. I edit with storytelling in mind, not just technique.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EDITING PORTFOLIO -->
+<section>
+  <div class="section-label">Editing work</div>
+  <div class="editing-block">
+    <div class="editing-text">
+      <h3>Video editing portfolio</h3>
+      <p>A collection of edited pieces across formats — short-form reels, brand content, and personal projects. Demonstrates range across pacing styles, aesthetics, and content types.</p>
+      <a href="https://drive.google.com/drive/folders/1aa4r4capcAEPfAgL1Le0PFuzKhC2KpI2" target="_blank" class="drive-link">
+        View on Google Drive →
+      </a>
+    </div>
+    <div class="editing-reel-list">
+      <a href="https://www.instagram.com/reel/DHLlihLv5NP/" target="_blank" class="editing-reel-item">
+        <div>
+          <div class="reel-item-left">Holi Brand Reel — Healthcon</div>
+          <div class="reel-item-meta">940K views · Brand content</div>
+        </div>
+        <span class="reel-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/reel/DSCGL0dAXBr/" target="_blank" class="editing-reel-item">
+        <div>
+          <div class="reel-item-left">Anything for a Client</div>
+          <div class="reel-item-meta">9K views · Scripted skit</div>
+        </div>
+        <span class="reel-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/reel/DYACq1BSQnx/" target="_blank" class="editing-reel-item">
+        <div>
+          <div class="reel-item-left">Mountain Cinematic Reel</div>
+          <div class="reel-item-meta">1K views · Solo production</div>
+        </div>
+        <span class="reel-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-block" id="contact">
+  <h2>Let's work together.</h2>
+  <p>Open to full-time, part-time, and freelance roles in content creation and social media management.</p>
+  <a href="mailto:hardarassingh.01@gmail.com" class="contact-email">hardarassingh.01@gmail.com</a>
+</div>
+
+<footer>© 2026 Hardaras Singh · Chandigarh, India</footer>
+
+</body>
+</html>
